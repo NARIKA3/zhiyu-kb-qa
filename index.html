@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>知屿 · 企业知识库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.65 "Microsoft YaHei",sans-serif;color:#172e33;display:flex;height:100dvh;background:#fbfcfc}button,textarea,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{background:none;border:0;border-radius:10px;padding:9px 14px}button:hover{background:#e6f3ef}aside{background:#f1f6f5;width:276px;padding:24px 18px;border-right:1px solid #dee9e6;display:flex;flex-direction:column;gap:16px}b{font-size:21px;letter-spacing:1px}small,.muted{color:#687f81;font-size:12px}.brand,header,footer,.row{display:flex;align-items:center;gap:10px}.brand{padding:0 6px 12px}.brand small{border-left:1px solid #cbdad8;padding-left:10px}.primary{background:#087a69;color:white}.primary:hover{background:#086454}button:disabled{opacity:.5;cursor:wait}#list{overflow:auto;flex:1}.row{margin:6px 0;padding:8px 4px}.row span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row button{color:#6f8688;padding:4px 8px}.row button:hover{color:#be4932;background:#fcebe8}i{font-style:normal;font-size:10px;font-weight:bold;background:#d8ede7;color:#117563;border-radius:6px;padding:9px 4px;min-width:36px;text-align:center}.drop{background:#ffffff90;border:1px dashed #a2bbb7;font-weight:600;color:#32635d}.drop small{display:block;font-weight:400;margin-top:4px}main{flex:1;min-width:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 40%,#e8f6f2,transparent 62%)}header{height:68px;flex:none;border-bottom:1px solid #e6eeec;padding:0 30px;justify-content:space-between;font-weight:600}#menu,#close{display:none}.online{font-weight:400;color:#46736c}.online:before{content:"";display:inline-block;background:#22af82;height:7px;width:7px;border-radius:50%;margin-right:7px}section{overflow:auto;padding:18px 6%;flex:1;display:flex;flex-direction:column}article,form,#examples{width:min(740px,100%);margin:0 auto}#intro{text-align:center;margin:auto 0 30px}h1{font-size:clamp(24px,3vw,34px);margin:6px 0;letter-spacing:1px}p{margin:4px 0;color:#637a7b}form{background:white;border:1px solid #c1dad4;border-radius:20px;box-shadow:0 8px 30px #164e4010;padding:17px;flex:none}form:focus-within{border-color:#4aaf99}textarea{width:100%;border:none;outline:none;resize:none;font-size:16px;padding:4px;background:transparent}footer{justify-content:space-between}select{max-width:70%;background:#f1f6f5;border:0;border-radius:8px;padding:7px;font-size:13px}#examples{margin:24px auto auto;padding-bottom:24px}#examples div{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}#examples button{flex:1;text-align:left;min-width:150px;background:#ffffffbd;border:1px solid #deebe7;padding:14px}#examples button:hover{border-color:#60b8a5}strong{color:#087a69;display:block;font-size:13px;margin-bottom:5px}#chat{overflow:auto;margin-bottom:18px;flex:1}#chat:empty,[hidden]{display:none!important}.q{background:#dcf2eb;padding:10px 16px;border-radius:16px 16px 3px 16px;width:fit-content;max-width:90%;margin:15px 0 20px auto}.a,.q,details{white-space:pre-wrap;overflow-wrap:anywhere}.a{font-size:15px;line-height:1.9;margin-bottom:34px}details{background:#fff;border:1px solid #deebe7;border-radius:10px;margin-top:10px;padding:10px 14px;font-size:13px;color:#42625e}summary{color:#087a69}#tip{text-align:center;padding:0 12px 12px}#status{overflow-wrap:anywhere;color:#92521f}
+@media(max-width:760px){aside{position:fixed;inset:0 auto 0 0;z-index:2;box-shadow:5px 0 35px #1233;display:none}aside.show,#menu,#close{display:flex}header{padding:0 10px}section{padding:10px 4%}#intro{margin-bottom:16px}#intro svg{width:110px;height:85px}#examples button{min-width:100%;padding:10px}strong{display:inline;margin-right:10px}}
+</style>
+<aside id="side"><div class="brand"><svg width="34" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#087a69"/><path fill="white" d="M6 10l11 4v14L6 24zM30 10l-11 4v14l11-4z"/><path fill="#94e6bd" d="M18 4l4 5-4 3-4-3z"/></svg><b>知屿</b><small>企业知识库</small><button id="close">×</button></div>
+<button class="primary" id="reset">＋　新建对话</button>
+<div style="margin-top:16px">知识文档　<small id="count"></small></div>
+<div id="list"></div><small id="status" role="status"></small>
+<input id="pick" type="file" hidden multiple accept=".pdf,.docx,.xlsx,.txt">
+<button class="drop" id="upload">↑　上传文档<small>PDF · DOCX · XLSX · TXT / 10 MB</small></button>
+</aside>
+<main><header><button id="menu">☰</button>智能问答<small class="online" id="state">正在连接</small></header>
+<section>
+<div id="intro"><svg width="172" height="120" viewBox="0 0 180 126">
+<ellipse cx="90" cy="110" rx="68" ry="9" fill="#d8eee7"/>
+<g stroke-linejoin="round" stroke-width="2"><path fill="#0a7869" d="M22 76L88 54l71 21v13l-68 24-69-24z"/><path fill="#bcf1dd" d="M22 76l68 22 69-23-70-21z"/><path fill="#46b69b" d="M22 76l68 22v14L22 88z"/>
+<path fill="#fff" stroke="#258c79" d="M29 43q31-5 61 15 28-20 61-15v32q-32 0-61 18-30-18-61-18z"/>
+<path fill="#def5ed" d="M91 59q26-18 59-15v30q-31 0-59 17z"/>
+<path d="M90 58v34M41 53q18 1 37 11M41 62q18 1 37 11M103 64q18-10 35-11M103 73q18-10 35-11" fill="none" stroke="#7bc7b2"/>
+<path fill="#0e9b80" d="M65 16q0-9 9-9h33q9 0 9 9v14q0 9-9 9H93l-11 9v-9h-8q-9 0-9-9z"/><path stroke="#fff" stroke-linecap="round" stroke-width="4" d="M80 23h.1m10 0h.1m10 0h.1"/>
+<path fill="#edb34d" d="M39 12q1 12 11 13-10 1-11 13-2-12-12-13 10-1 12-13M142 12l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g></svg>
+<h1>今天想了解什么？</h1><p>从企业文档中查找答案，点击引用即可核对原文。</p></div>
+<article id="chat" aria-live="polite"></article>
+<form id="form"><textarea maxlength="400" rows="3" aria-label="问题" placeholder="输入问题，例如：年假怎么申请？"></textarea>
+<footer><select aria-label="检索范围"></select><button class="primary" id="send">发送　↑</button></footer></form>
+<div id="examples"><small>试试这样问</small><div>
+<button><strong>人事制度　↗</strong>年假怎么申请？</button><button><strong>财务报销　↗</strong>差旅报销需要哪些材料？</button><button><strong>出差标准　↗</strong>北京住宿上限是多少？</button></div></div>
+</section><small id="tip">Enter 发送 · Shift + Enter 换行　｜　请以原始文档为准</small></main>
+<script>
+const $=s=>document.querySelector(s), chat=$('#chat'), input=$('textarea'), scope=$('select')
+function add(parent,tag,text,cls=''){const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el}
+async function api(path,options){const r=await fetch('/api/'+path,options);if(!r.ok)throw Error((await r.json().catch(()=>({}))).detail||'服务异常');return r.json()}
+async function refresh(){
+ const files=await api('files'), old=scope.value
+ $('#state').textContent='知识库已连接';$('#count').textContent=files.length+' 份'
+ $('#list').replaceChildren();scope.replaceChildren(new Option('全部文档',''))
+ if(!files.length)add($('#list'),'p','暂无文档，请先上传资料。')
+ for(const f of files){
+ scope.add(new Option(f.name,f.id))
+ const row=add($('#list'),'div','','row');add(row,'i',f.name.split('.').pop().toUpperCase())
+ const label=add(row,'span',f.name);label.title=f.name;add(label,'br','');add(label,'small',f.count+' 个片段')
+ const del=add(row,'button','×');del.title='删除 '+f.name
+ del.onclick=async()=>{if(confirm('删除 '+f.name+' 及其索引？'))try{await api('files/'+f.id,{method:'DELETE'});await refresh()}catch(e){$('#status').textContent=e.message}}
+ }
+ scope.value=files.some(f=>f.id===old)?old:''
+}
+$('#menu').onclick=()=>$('#side').classList.add('show')
+$('#close').onclick=()=>$('#side').classList.remove('show')
+$('#upload').onclick=()=>$('#pick').click()
+$('#pick').onchange=async e=>{
+ const errors=[];$('#upload').disabled=true
+ try{for(const file of e.target.files){
+ $('#status').textContent='正在索引 '+file.name
+ const data=new FormData();data.append('file',file)
+ try{await api('files',{method:'POST',body:data})}catch(err){errors.push(file.name+' '+err.message)}
+ }await refresh();$('#status').textContent=errors.join(' / ')||'已完成索引'}catch(err){$('#status').textContent=err.message}
+ finally{e.target.value='';$('#upload').disabled=false}
+}
+$('#reset').onclick=()=>{chat.replaceChildren();$('#intro').hidden=$('#examples').hidden=false;input.value='';$('#close').click();input.focus()}
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#form').requestSubmit()}}
+for(const btn of document.querySelectorAll('#examples button'))btn.onclick=()=>{input.value=btn.lastChild.textContent;$('#form').requestSubmit()}
+$('#form').onsubmit=async e=>{
+ e.preventDefault();const question=input.value.trim();if(!question||$('#send').disabled)return
+ $('#intro').hidden=$('#examples').hidden=true;$('#send').disabled=$('#reset').disabled=true;input.value=''
+ add(chat,'div',question,'q');const box=add(chat,'div','正在查找依据…','a');chat.scrollTop=chat.scrollHeight
+ try{
+ const r=await api('ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,scope:scope.value})})
+ box.textContent='';add(box,'strong','知屿  ·  '+r.mode);add(box,'div',r.answer)
+ r.sources.forEach((s,i)=>{const d=add(box,'details','');add(d,'summary','['+(i+1)+'] '+s.name+' · '+s.location);add(d,'p',s.text)})
+ }catch(err){box.textContent=err.message}
+ finally{$('#send').disabled=$('#reset').disabled=false;box.scrollIntoView({block:'nearest'});input.focus()}
+}
+refresh().catch(()=>$('#state').textContent='连接失败')
+</script></html>

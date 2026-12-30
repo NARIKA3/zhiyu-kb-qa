@@ -1,0 +1,17 @@
+执行命令  python -X utf8 test_app.py -v
+独立测试库，本地模式及模拟模型响应。
+test_flow (__main__.Integration.test_flow) ... ok
+test_generation (__main__.Integration.test_generation)
+使用固定的模拟响应测试引用和回退，不访问外部服务。 ... ok
+如何请假 {'answer': '知识库中未找到足够依据。请换个问法或补充相关文档。', 'sources': [], 'mode': '依据不足'}
+年假怎么申请？ {'answer': '年假申请流程\n员工需提前 3 个工作日在 OA 系统提交年假申请，填写休假日期、工作交接人，经直属主管审批通过后方可休假。 [1]', 'sources': [{'file': 'c89190c404da2c7d44e85864308b1cc0e3743ff3bb5461a04f612c3b45c8fbe5', 'location': '段落 1', 'name': '员工手册.txt', 'text': '年假申请流程\n员工需提前 3 个工作日在 OA 系统提交年假申请，填写休假日期、工作交接人，经直属主管审批通过后方可休假。', 'score': 0.7811}], 'mode': '本地摘录'}
+差旅报销需要哪些材料？ {'answer': '差旅报销\n员工须在出差结束后 10 个工作日内通过财务系统提交报销单，并附出差审批单、行程单和合规发票。 [1]', 'sources': [{'file': '219e31603a5f3a9af0cec7a4e28ad98c67b198508b4b6fdd7e8ec5bd0261258f', 'name': '差旅报销制度.txt', 'location': '段落 1', 'text': '差旅报销\n员工须在出差结束后 10 个工作日内通过财务系统提交报销单，并附出差审批单、行程单和合规发票。', 'score': 0.7672}], 'mode': '本地摘录'}
+如何制作草莓蛋糕？ {'answer': '知识库中未找到足够依据。请换个问法或补充相关文档。', 'sources': [], 'mode': '依据不足'}
+行政部电话 {'answer': '部门=行政部 | 电话=12345 [1]', 'sources': [{'name': '通讯录.xlsx', 'location': 'Sheet · 第 2 行', 'file': '2e0ab6ec501f88ea1f440705ab95c019ebe677ef51fb276b66ee9b6f0d226c67', 'text': '部门=行政部 | 电话=12345', 'score': 0.8355}], 'mode': '本地摘录'}
+设备报修 {'answer': '设备报修请拨打分机 8802 [1]', 'sources': [{'location': '段落 1', 'name': '设备.docx', 'file': '1be21cea5df8bc49e7df40e923e89835aeb999d8584e40cbed19d7b76a918a6a', 'text': '设备报修请拨打分机 8802', 'score': 0.8609}], 'mode': '本地摘录'}
+
+----------------------------------------------------------------------
+Ran 2 tests in 10.234s
+
+OK
+Office code {'answer': 'Office code is PK123 [1]', 'sources': [{'name': 'office.pdf', 'location': '第 1 页', 'file': 'fd315ec9d4357023580dc606efe66df7a11eb6289bc37e37de6ecf373217fa6d', 'text': 'Office code is PK123', 'score': 0.9841}], 'mode': '本地摘录'}
